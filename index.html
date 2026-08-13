@@ -14,6 +14,10 @@
     --card:#161d25;
   }
   *{box-sizing:border-box;}
+  html,body{
+    overflow-x:hidden;
+    max-width:100%;
+  }
   body{
     margin:0;
     font-family:'Vazirmatn','Segoe UI',Tahoma,sans-serif;
@@ -22,29 +26,35 @@
                var(--bg);
     color:var(--text);
     min-height:100vh;
+    width:100%;
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:28px 14px;
+    padding:20px 10px;
+    box-sizing:border-box;
   }
   .wrap{
     width:100%;
     max-width:1000px;
     display:grid;
-    grid-template-columns:320px 1fr;
-    gap:36px;
+    grid-template-columns:minmax(180px,240px) 1fr;
+    gap:clamp(14px,4vw,36px);
     align-items:center;
   }
-  @media (max-width:760px){
+  @media (max-width:600px){
     .wrap{grid-template-columns:1fr; justify-items:center; text-align:center;}
   }
 
   /* Phone frame */
   .phone-stage{
     position:relative;
-    width:280px;
-    height:588px;
+    width:100%;
+    max-width:240px;
+    aspect-ratio:280/588;
     justify-self:center;
+  }
+  @media (max-width:600px){
+    .phone-stage{ max-width:200px; }
   }
   .phone{
     position:absolute;
@@ -58,7 +68,7 @@
     content:"";
     position:absolute;
     top:10px; left:50%; transform:translateX(-50%);
-    width:90px; height:18px;
+    width:32%; height:16px;
     background:#000;
     border-radius:0 0 14px 14px;
     z-index:5;
@@ -135,16 +145,17 @@
   }
   .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);}
   h1{
-    font-size:26px;
+    font-size:clamp(18px,3.4vw,26px);
     margin:0;
     line-height:1.5;
   }
   .desc{
     color:var(--muted);
-    font-size:15px;
+    font-size:clamp(13px,2.4vw,15px);
     line-height:1.9;
     min-height:78px;
   }
+  .panel{ min-width:0; }
   .step-anim{
     animation:fadeSlide .5s ease both;
   }
