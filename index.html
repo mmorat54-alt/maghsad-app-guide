@@ -16,6 +16,7 @@
   *{box-sizing:border-box;}
   html,body{
     overflow-x:hidden;
+    overflow-y:auto;
     max-width:100%;
   }
   body{
@@ -30,7 +31,7 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:20px 10px;
+    padding:14px 10px;
     box-sizing:border-box;
   }
   .wrap{
@@ -42,7 +43,15 @@
     align-items:center;
   }
   @media (max-width:600px){
-    .wrap{grid-template-columns:1fr; justify-items:center; text-align:center;}
+    .wrap{grid-template-columns:1fr; justify-items:center; text-align:center; gap:10px;}
+    .brand{display:none;}
+    .footer-note{display:none;}
+    .panel{gap:8px;}
+    .eyebrow{font-size:11px;}
+    .desc{min-height:0; -webkit-line-clamp:3; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden;}
+    .progress-bar{margin-top:2px;}
+    .controls{gap:8px; margin-top:2px;}
+    .btn{width:32px;height:32px;font-size:14px;}
   }
 
   /* Phone frame */
@@ -54,7 +63,7 @@
     justify-self:center;
   }
   @media (max-width:600px){
-    .phone-stage{ max-width:200px; }
+    .phone-stage{ max-width:150px; }
   }
   .phone{
     position:absolute;
